@@ -8,6 +8,7 @@ import { StaticProfileSection } from './components/StaticProfileSection.jsx'
 import { FaqSection } from './components/FaqSection.jsx'
 import { UnitPage } from './components/UnitPage.jsx'
 import { SocialModal } from './components/SocialModal.jsx'
+import { PmpZiModal } from './components/PmpZiModal.jsx'
 import { Lightbox } from './components/Lightbox.jsx'
 import { Footer } from './components/Footer.jsx'
 
@@ -143,9 +144,10 @@ function PageNavBar({ title, onBack }) {
 }
 
 export default function App() {
-  const { units, seksi, social } = useData()
+  const { units, seksi, social, pmpZi } = useData()
   const [route, setRoute] = useState(() => parseRouteFromHash())
   const [socialOpen, setSocialOpen] = useState(false)
+  const [pmpZiOpen, setPmpZiOpen] = useState(false)
   const [lightbox, setLightbox] = useState(null) // { src, caption }
 
   useScrollReveal(`${route.page}-${route.unitId || ''}-${route.subId || ''}`)
@@ -159,7 +161,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
 
-  const anyModalOpen = !!(socialOpen || lightbox)
+  const anyModalOpen = !!(socialOpen || pmpZiOpen || lightbox)
 
   // Kunci scroll body saat ada modal pop-up (Sosial, Lightbox) terbuka
   useEffect(() => {
@@ -173,6 +175,7 @@ export default function App() {
     const onKey = (e) => {
       if (e.key !== 'Escape') return
       if (lightbox) setLightbox(null)
+      else if (pmpZiOpen) setPmpZiOpen(false)
       else if (socialOpen) setSocialOpen(false)
     }
     document.addEventListener('keydown', onKey)
@@ -193,6 +196,7 @@ export default function App() {
     <>
       <Header
         onOpenSocial={() => setSocialOpen(true)}
+        onOpenPmpZi={() => setPmpZiOpen(true)}
         onGoHome={goHome}
       />
 
@@ -233,6 +237,14 @@ export default function App() {
         <SocialModal
           contacts={social}
           onClose={() => setSocialOpen(false)}
+        />
+      )}
+
+      {pmpZiOpen && (
+        <PmpZiModal
+          items={pmpZi}
+          onClose={() => setPmpZiOpen(false)}
+          onZoom={setLightbox}
         />
       )}
 

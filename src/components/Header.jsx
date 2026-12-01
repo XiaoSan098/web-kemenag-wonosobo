@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import {
   MapPin, Clock, Moon, Sun, Menu, X, ChevronRight,
-  Phone, Home, FileText, Grid, HelpCircle
+  Phone, Home, FileText, Grid, HelpCircle, ShieldCheck
 } from 'lucide-react'
 
 function useTheme() {
@@ -15,7 +15,7 @@ function useTheme() {
   return { theme, toggle }
 }
 
-export function Header({ onOpenSocial, onGoHome }) {
+export function Header({ onOpenSocial, onOpenPmpZi, onGoHome }) {
   const { theme, toggle } = useTheme()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -150,6 +150,18 @@ export function Header({ onOpenSocial, onGoHome }) {
                   className="nav-link-btn"
                   onClick={() => {
                     setMobileMenuOpen(false)
+                    if (onOpenPmpZi) onOpenPmpZi()
+                  }}
+                >
+                  PMP ZI
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className="nav-link-btn"
+                  onClick={() => {
+                    setMobileMenuOpen(false)
                     if (onOpenSocial) onOpenSocial()
                   }}
                 >
@@ -245,6 +257,20 @@ export function Header({ onOpenSocial, onGoHome }) {
                 >
                   <HelpCircle size={18} />
                   <span>Tanya Jawab (Q&amp;A)</span>
+                  <ChevronRight size={16} className="arrow" />
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className="mobile-nav-item"
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    if (onOpenPmpZi) onOpenPmpZi()
+                  }}
+                >
+                  <ShieldCheck size={18} />
+                  <span>PMP ZI</span>
                   <ChevronRight size={16} className="arrow" />
                 </button>
               </li>

@@ -24,7 +24,8 @@ const DEFAULT_DATA = {
   faqs: structuredClone(DEFAULT_FAQS),
   hero: structuredClone(DEFAULT_HERO),
   visiMisi: structuredClone(DEFAULT_VISI_MISI),
-  maintenance: structuredClone(DEFAULT_MAINTENANCE)
+  maintenance: structuredClone(DEFAULT_MAINTENANCE),
+  pmpZi: []
 }
 
 let memoryData = null
@@ -119,7 +120,8 @@ function normalizeData(parsed) {
       : structuredClone(DEFAULT_DATA.visiMisi),
     maintenance: (parsed.maintenance && typeof parsed.maintenance === 'object')
       ? { ...DEFAULT_DATA.maintenance, ...parsed.maintenance }
-      : structuredClone(DEFAULT_DATA.maintenance)
+      : structuredClone(DEFAULT_DATA.maintenance),
+    pmpZi: Array.isArray(parsed.pmpZi) ? parsed.pmpZi : []
   }
 }
 
@@ -205,7 +207,8 @@ export function useData() {
             faqs: server.faqs || current.faqs || DEFAULT_DATA.faqs,
             hero: server.hero || current.hero || DEFAULT_DATA.hero,
             visiMisi: server.visiMisi || current.visiMisi || DEFAULT_DATA.visiMisi,
-            maintenance: server.maintenance || current.maintenance || DEFAULT_DATA.maintenance
+            maintenance: server.maintenance || current.maintenance || DEFAULT_DATA.maintenance,
+            pmpZi: server.pmpZi || current.pmpZi || []
           })
           memoryData = structuredClone(next)
           if (hasStorage()) {

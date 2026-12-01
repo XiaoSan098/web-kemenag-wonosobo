@@ -27,6 +27,7 @@ import {
   verifyAdminSession, verifyLocalCredentials
 } from '../api.js'
 import { UnitEditor } from './UnitEditor.jsx'
+import { PmpZiEditor } from './PmpZiEditor.jsx'
 import { readBackup } from '../backup.js'
 
 const TABS = [
@@ -35,6 +36,7 @@ const TABS = [
   { id: 'units', label: 'Unit Subbag TU', Icon: Building2 },
   { id: 'seksi', label: 'Seksi & Penyelenggara', Icon: Landmark },
   { id: 'faqs', label: 'Tanya Jawab (Q&A)', Icon: HelpCircle },
+  { id: 'pmp-zi', label: 'PMP ZI', Icon: ShieldCheck },
   { id: 'social', label: 'Media Sosial', Icon: Share2 },
   { id: 'account', label: 'Akun Admin', Icon: Lock },
   { id: 'tools', label: 'Cadangan Data', Icon: Database }
@@ -1996,6 +1998,13 @@ export default function AdminApp() {
           <FaqEditor
             faqs={draft.faqs || []}
             onChange={next => setSection('faqs', next)}
+          />
+        )}
+
+        {tab === 'pmp-zi' && (
+          <PmpZiEditor
+            items={draft.pmpZi || []}
+            onChange={next => setSection('pmpZi', next)}
           />
         )}
 
