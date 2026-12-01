@@ -9,3 +9,5 @@ dist
 uploads/
 var/
 tmp-mysql-test.mjs
+.vercel
+.env*

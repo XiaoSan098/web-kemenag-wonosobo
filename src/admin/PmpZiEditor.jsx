@@ -5,7 +5,7 @@ export function PmpZiEditor({ items = [], onChange }) {
   const addItem = () => {
     const next = [
       ...items,
-      { id: `pmpzi-${Date.now()}`, title: '', image: '' }
+      { id: `pmpzi-${Date.now()}`, title: '', thumbnail: '', photos: [] }
     ]
     onChange(next)
   }
@@ -27,80 +27,147 @@ export function PmpZiEditor({ items = [], onChange }) {
     onChange(next)
   }
 
+  const getPhotos = (item) => {
+    if (Array.isArray(item.photos)) return item.photos
+    if (item.image) return [item.image]
+    return []
+  }
+
+  const addPhoto = (itemIdx) => {
+    const item = items[itemIdx]
+    const photos = [...getPhotos(item), '']
+    updateItem(itemIdx, { photos })
+  }
+
+  const updatePhoto = (itemIdx, photoIdx, url) => {
+    const item = items[itemIdx]
+    const photos = getPhotos(item).map((p, i) => (i === photoIdx ? url : p))
+    updateItem(itemIdx, { photos })
+  }
+
+  const removePhoto = (itemIdx, photoIdx) => {
+    const item = items[itemIdx]
+    const photos = getPhotos(item).filter((_, i) => i !== photoIdx)
+    updateItem(itemIdx, { photos })
+  }
+
   return (
     <section className="admin-card">
       <div className="admin-card-head">
         <div>
-          <h2>Kolase Gambar PMP ZI</h2>
+          <h2>Kegiatan &amp; Kolase PMP ZI</h2>
           <p className="admin-muted">
-            Kelola gambar kolase untuk menu <strong>PMP ZI</strong> di navigasi atas halaman publik.
+            Tambahkan kegiatan PMP ZI beserta thumbnail dan foto-foto acaranya.
           </p>
         </div>
         <button type="button" className="btn btn-primary btn-sm" onClick={addItem}>
-          <Plus size={16} /> Tambah Gambar
+          <Plus size={16} /> Tambah Kegiatan
         </button>
       </div>
 
       {items.length === 0 ? (
         <p className="admin-empty">
-          Belum ada gambar kolase PMP ZI. Klik <strong>Tambah Gambar</strong> untuk mulai mengunggah.
+          Belum ada kegiatan PMP ZI. Klik <strong>Tambah Kegiatan</strong> untuk mulai mengunggah.
         </p>
       ) : (
         <div className="admin-list">
-          {items.map((item, idx) => (
-            <div key={item.id || idx} className="admin-list-item">
-              <div className="admin-list-item-head">
-                <strong>Gambar #{idx + 1}</strong>
-                <div className="admin-item-actions">
-                  <button
-                    type="button"
-                    className="btn btn-ghost btn-sm"
-                    onClick={() => moveItem(idx, -1)}
-                    disabled={idx === 0}
-                    title="Geser ke atas"
-                  >
-                    <ArrowUp size={14} />
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-ghost btn-sm"
-                    onClick={() => moveItem(idx, 1)}
-                    disabled={idx === items.length - 1}
-                    title="Geser ke bawah"
-                  >
-                    <ArrowDown size={14} />
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-danger btn-sm"
-                    onClick={() => removeItem(idx)}
-                    title="Hapus gambar"
-                  >
-                    <Trash2 size={14} /> Hapus
-                  </button>
+          {items.map((item, idx) => {
+            const photos = getPhotos(item)
+            return (
+              <div key={item.id || idx} className="admin-list-item">
+                <div className="admin-list-item-head">
+                  <strong>Kegiatan #{idx + 1}{item.title ? ` — ${item.title}` : ''}</strong>
+                  <div className="admin-item-actions">
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => moveItem(idx, -1)}
+                      disabled={idx === 0}
+                      title="Geser ke atas"
+                    >
+                      <ArrowUp size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => moveItem(idx, 1)}
+                      disabled={idx === items.length - 1}
+                      title="Geser ke bawah"
+                    >
+                      <ArrowDown size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-danger btn-sm"
+                      onClick={() => removeItem(idx)}
+                      title="Hapus kegiatan"
+                    >
+                      <Trash2 size={14} /> Hapus
+                    </button>
+                  </div>
+                </div>
+
+                <div className="admin-grid-2">
+                  <label className="admin-field">
+                    <span className="admin-field-label">Judul / Keterangan Kegiatan</span>
+                    <input
+                      type="text"
+                      className="admin-input"
+                      value={item.title || ''}
+                      placeholder="Contoh: Sosialisasi Pelayanan Publik"
+                      onChange={(e) => updateItem(idx, { title: e.target.value })}
+                    />
+                  </label>
+
+                  <UploadField
+                    label="Foto Thumbnail (Opsional, default foto acara ke-1)"
+                    value={item.thumbnail ?? item.image ?? ''}
+                    onChange={(url) => updateItem(idx, { thumbnail: url })}
+                  />
+                </div>
+
+                <div style={{ marginTop: '0.85rem', paddingTop: '0.75rem', borderTop: '1px dashed var(--border, rgba(148,163,184,0.3))' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+                    <span className="admin-field-label" style={{ margin: 0 }}>
+                      Foto-foto Acara ({photos.length})
+                    </span>
+                    <button type="button" className="btn btn-ghost btn-sm" onClick={() => addPhoto(idx)}>
+                      <Plus size={14} /> Tambah Foto Acara
+                    </button>
+                  </div>
+
+                  {photos.length === 0 ? (
+                    <p className="admin-muted" style={{ fontSize: '0.85rem', margin: '0.25rem 0' }}>
+                      Belum ada foto acara. Klik <strong>Tambah Foto Acara</strong> untuk menambahkan.
+                    </p>
+                  ) : (
+                    <div className="admin-grid-2">
+                      {photos.map((photoUrl, pIdx) => (
+                        <div key={pIdx} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-end' }}>
+                          <div style={{ flex: 1 }}>
+                            <UploadField
+                              label={`Foto Acara #${pIdx + 1}`}
+                              value={photoUrl || ''}
+                              onChange={(url) => updatePhoto(idx, pIdx, url)}
+                            />
+                          </div>
+                          <button
+                            type="button"
+                            className="btn btn-danger btn-sm"
+                            onClick={() => removePhoto(idx, pIdx)}
+                            title="Hapus foto ini"
+                            style={{ marginBottom: '0.25rem' }}
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
-
-              <div className="admin-grid-2">
-                <label className="admin-field">
-                  <span className="admin-field-label">Judul / Keterangan (Opsional)</span>
-                  <input
-                    type="text"
-                    className="admin-input"
-                    value={item.title || ''}
-                    placeholder="Contoh: Pencanangan Zona Integritas"
-                    onChange={(e) => updateItem(idx, { title: e.target.value })}
-                  />
-                </label>
-
-                <UploadField
-                  label="Gambar Kolase"
-                  value={item.image || ''}
-                  onChange={(url) => updateItem(idx, { image: url })}
-                />
-              </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       )}
     </section>

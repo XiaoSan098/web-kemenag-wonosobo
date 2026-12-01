@@ -1,35 +1,58 @@
 import { useEffect, useState } from 'react'
-import { X, ShieldCheck, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react'
+import { X, ShieldCheck, ZoomIn, ChevronLeft, ChevronRight, ArrowLeft, Images } from 'lucide-react'
+
+function normalizeAlbums(items) {
+  return (items || [])
+    .map((item, idx) => {
+      if (!item) return null
+      const rawPhotos = Array.isArray(item.photos)
+        ? item.photos.filter(Boolean)
+        : (item.image ? [item.image] : [])
+      const thumb = item.thumbnail || item.image || rawPhotos[0] || ''
+      const photos = rawPhotos.length ? rawPhotos : (thumb ? [thumb] : [])
+      if (!thumb && !photos.length) return null
+      return {
+        id: item.id || `album-${idx}`,
+        title: item.title || `Kegiatan PMP ZI ${idx + 1}`,
+        thumbnail: thumb,
+        photos
+      }
+    })
+    .filter(Boolean)
+}
 
 export function PmpZiModal({ items = [], onClose }) {
-  const validItems = items.filter(item => item && item.image)
-  const [activeIndex, setActiveIndex] = useState(null)
+  const albums = normalizeAlbums(items)
+  const [selectedAlbumIdx, setSelectedAlbumIdx] = useState(null)
+  const [activePhotoIdx, setActivePhotoIdx] = useState(null)
 
-  const hasActive = activeIndex !== null && validItems[activeIndex]
+  const selectedAlbum = selectedAlbumIdx !== null ? albums[selectedAlbumIdx] : null
+  const activePhotos = selectedAlbum ? selectedAlbum.photos : []
+  const hasLightbox = activePhotoIdx !== null && activePhotos[activePhotoIdx]
 
   const goPrev = () => {
-    if (!validItems.length) return
-    setActiveIndex(i => (i <= 0 ? validItems.length - 1 : i - 1))
+    if (!activePhotos.length) return
+    setActivePhotoIdx(i => (i <= 0 ? activePhotos.length - 1 : i - 1))
   }
 
   const goNext = () => {
-    if (!validItems.length) return
-    setActiveIndex(i => (i >= validItems.length - 1 ? 0 : i + 1))
+    if (!activePhotos.length) return
+    setActivePhotoIdx(i => (i >= activePhotos.length - 1 ? 0 : i + 1))
   }
 
   useEffect(() => {
-    if (!hasActive) return
+    if (!hasLightbox) return
     const onKey = (e) => {
       if (e.key === 'ArrowLeft') goPrev()
       else if (e.key === 'ArrowRight') goNext()
       else if (e.key === 'Escape') {
         e.stopPropagation()
-        setActiveIndex(null)
+        setActivePhotoIdx(null)
       }
     }
     window.addEventListener('keydown', onKey, true)
     return () => window.removeEventListener('keydown', onKey, true)
-  }, [hasActive, validItems.length])
+  }, [hasLightbox, activePhotos.length])
 
   return (
     <>
@@ -40,14 +63,30 @@ export function PmpZiModal({ items = [], onClose }) {
         aria-label="Kolase PMP ZI"
         onClick={e => e.target === e.currentTarget && onClose()}
       >
-        <div className="modal modal--pmpzi" style={{ maxWidth: '820px', width: '94vw' }}>
+        <div className="modal modal--pmpzi" style={{ maxWidth: '840px', width: '94vw' }}>
           <header className="modal-head">
             <div className="modal-head-text">
               <span className="modal-badge">Zona Integritas</span>
-              <h3>PMP ZI</h3>
-              <p>Kantor Kementerian Agama Kabupaten Wonosobo</p>
+              <h3>{selectedAlbum ? selectedAlbum.title : 'PMP ZI'}</h3>
+              <p>
+                {selectedAlbum
+                  ? `${selectedAlbum.photos.length} foto kegiatan`
+                  : 'Kantor Kementerian Agama Kabupaten Wonosobo'}
+              </p>
             </div>
-            <div className="modal-head-actions">
+            <div className="modal-head-actions" style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+              {selectedAlbum && (
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => {
+                    setActivePhotoIdx(null)
+                    setSelectedAlbumIdx(null)
+                  }}
+                >
+                  <ArrowLeft size={15} /> Kembali
+                </button>
+              )}
               <button type="button" className="icon-btn" onClick={onClose} aria-label="Tutup dialog">
                 <X size={18} />
               </button>
@@ -55,22 +94,22 @@ export function PmpZiModal({ items = [], onClose }) {
           </header>
 
           <div className="modal-body">
-            {validItems.length === 0 ? (
+            {albums.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '2.5rem 1rem', opacity: 0.75 }}>
                 <ShieldCheck size={36} style={{ marginBottom: '0.75rem', opacity: 0.6 }} />
-                <p>Belum ada gambar kolase PMP ZI yang diunggah.</p>
+                <p>Belum ada kegiatan PMP ZI yang diunggah.</p>
               </div>
-            ) : (
+            ) : !selectedAlbum ? (
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
-                  gap: '0.85rem'
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))',
+                  gap: '0.9rem'
                 }}
               >
-                {validItems.map((item, idx) => (
+                {albums.map((album, idx) => (
                   <button
-                    key={item.id || idx}
+                    key={album.id}
                     type="button"
                     className="photo-card"
                     style={{
@@ -80,15 +119,14 @@ export function PmpZiModal({ items = [], onClose }) {
                       overflow: 'hidden',
                       background: 'var(--surface-2, rgba(0,0,0,0.03))',
                       cursor: 'pointer',
-                      textAlign: 'left',
-                      position: 'relative'
+                      textAlign: 'left'
                     }}
-                    onClick={() => setActiveIndex(idx)}
+                    onClick={() => setSelectedAlbumIdx(idx)}
                   >
                     <div style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden' }}>
                       <img
-                        src={item.image}
-                        alt={item.title || `Kolase PMP ZI ${idx + 1}`}
+                        src={album.thumbnail}
+                        alt={album.title}
                         loading="lazy"
                         style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                       />
@@ -97,7 +135,62 @@ export function PmpZiModal({ items = [], onClose }) {
                           position: 'absolute',
                           right: '8px',
                           bottom: '8px',
-                          background: 'rgba(15, 23, 42, 0.7)',
+                          background: 'rgba(15, 23, 42, 0.78)',
+                          color: '#fff',
+                          borderRadius: '999px',
+                          padding: '3px 8px',
+                          fontSize: '0.75rem',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px'
+                        }}
+                      >
+                        <Images size={13} /> {album.photos.length}
+                      </span>
+                    </div>
+                    <div style={{ padding: '0.65rem 0.8rem', fontSize: '0.9rem', fontWeight: 600 }}>
+                      {album.title}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
+                  gap: '0.85rem'
+                }}
+              >
+                {selectedAlbum.photos.map((photoUrl, pIdx) => (
+                  <button
+                    key={pIdx}
+                    type="button"
+                    className="photo-card"
+                    style={{
+                      padding: 0,
+                      border: '1px solid var(--border, rgba(148,163,184,0.25))',
+                      borderRadius: '12px',
+                      overflow: 'hidden',
+                      background: 'var(--surface-2, rgba(0,0,0,0.03))',
+                      cursor: 'pointer',
+                      position: 'relative'
+                    }}
+                    onClick={() => setActivePhotoIdx(pIdx)}
+                  >
+                    <div style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden' }}>
+                      <img
+                        src={photoUrl}
+                        alt={`${selectedAlbum.title} ${pIdx + 1}`}
+                        loading="lazy"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                      />
+                      <span
+                        style={{
+                          position: 'absolute',
+                          right: '8px',
+                          bottom: '8px',
+                          background: 'rgba(15, 23, 42, 0.72)',
                           color: '#fff',
                           borderRadius: '999px',
                           padding: '4px 6px',
@@ -108,11 +201,6 @@ export function PmpZiModal({ items = [], onClose }) {
                         <ZoomIn size={14} />
                       </span>
                     </div>
-                    {item.title && (
-                      <div style={{ padding: '0.55rem 0.75rem', fontSize: '0.875rem', fontWeight: 500 }}>
-                        {item.title}
-                      </div>
-                    )}
                   </button>
                 ))}
               </div>
@@ -121,12 +209,12 @@ export function PmpZiModal({ items = [], onClose }) {
         </div>
       </div>
 
-      {hasActive && (
+      {hasLightbox && (
         <div
           className="overlay"
           role="dialog"
           aria-modal="true"
-          aria-label="Pratinjau Galeri PMP ZI"
+          aria-label="Pratinjau Foto Acara PMP ZI"
           style={{
             zIndex: 1200,
             background: 'rgba(2, 6, 23, 0.88)',
@@ -136,12 +224,12 @@ export function PmpZiModal({ items = [], onClose }) {
             justifyContent: 'center',
             padding: '1rem'
           }}
-          onClick={e => e.target === e.currentTarget && setActiveIndex(null)}
+          onClick={e => e.target === e.currentTarget && setActivePhotoIdx(null)}
         >
           <button
             type="button"
             className="icon-btn"
-            onClick={() => setActiveIndex(null)}
+            onClick={() => setActivePhotoIdx(null)}
             aria-label="Tutup pratinjau"
             style={{
               position: 'fixed',
@@ -165,12 +253,12 @@ export function PmpZiModal({ items = [], onClose }) {
               width: '100%'
             }}
           >
-            {validItems.length > 1 && (
+            {activePhotos.length > 1 && (
               <button
                 type="button"
                 className="icon-btn"
                 onClick={goPrev}
-                aria-label="Gambar sebelumnya"
+                aria-label="Foto sebelumnya"
                 style={{
                   position: 'absolute',
                   left: '0.5rem',
@@ -186,8 +274,8 @@ export function PmpZiModal({ items = [], onClose }) {
             )}
 
             <img
-              src={validItems[activeIndex].image}
-              alt={validItems[activeIndex].title || `Kolase PMP ZI ${activeIndex + 1}`}
+              src={activePhotos[activePhotoIdx]}
+              alt={`${selectedAlbum.title} ${activePhotoIdx + 1}`}
               style={{
                 maxWidth: '88vw',
                 maxHeight: '70vh',
@@ -197,12 +285,12 @@ export function PmpZiModal({ items = [], onClose }) {
               }}
             />
 
-            {validItems.length > 1 && (
+            {activePhotos.length > 1 && (
               <button
                 type="button"
                 className="icon-btn"
                 onClick={goNext}
-                aria-label="Gambar berikutnya"
+                aria-label="Foto berikutnya"
                 style={{
                   position: 'absolute',
                   right: '0.5rem',
@@ -219,10 +307,10 @@ export function PmpZiModal({ items = [], onClose }) {
           </div>
 
           <div style={{ color: '#f8fafc', marginTop: '0.75rem', textAlign: 'center', fontSize: '0.95rem' }}>
-            {validItems[activeIndex].title || `Gambar ${activeIndex + 1}`} ({activeIndex + 1} / {validItems.length})
+            {selectedAlbum.title} ({activePhotoIdx + 1} / {activePhotos.length})
           </div>
 
-          {validItems.length > 1 && (
+          {activePhotos.length > 1 && (
             <div
               style={{
                 display: 'flex',
@@ -233,12 +321,12 @@ export function PmpZiModal({ items = [], onClose }) {
                 padding: '0.25rem'
               }}
             >
-              {validItems.map((thumb, idx) => (
+              {activePhotos.map((thumb, idx) => (
                 <button
-                  key={thumb.id || idx}
+                  key={idx}
                   type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  aria-label={`Pilih gambar ${idx + 1}`}
+                  onClick={() => setActivePhotoIdx(idx)}
+                  aria-label={`Pilih foto ${idx + 1}`}
                   style={{
                     padding: 0,
                     width: '64px',
@@ -247,12 +335,12 @@ export function PmpZiModal({ items = [], onClose }) {
                     borderRadius: '8px',
                     overflow: 'hidden',
                     cursor: 'pointer',
-                    border: idx === activeIndex ? '2px solid #38bdf8' : '2px solid transparent',
-                    opacity: idx === activeIndex ? 1 : 0.6
+                    border: idx === activePhotoIdx ? '2px solid #38bdf8' : '2px solid transparent',
+                    opacity: idx === activePhotoIdx ? 1 : 0.6
                   }}
                 >
                   <img
-                    src={thumb.image}
+                    src={thumb}
                     alt=""
                     style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                   />
