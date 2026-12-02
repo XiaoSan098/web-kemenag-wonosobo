@@ -9,7 +9,7 @@ export function Hero() {
       <div className="hero-banner-wrap">
         <img
           className="hero-banner-img"
-          src={hero.banner || '/hero_banner.jpg'}
+          src={hero.banner || '/hero_banner.webp'}
           alt="Banner Kantor Kementerian Agama Kabupaten Wonosobo"
           onError={e => { e.currentTarget.src = '/hero_banner.jpg' }}
         />

@@ -1537,7 +1537,7 @@ export const DEFAULT_HERO = {
   eyebrow: 'Portal Layanan Resmi',
   title: 'Layanan keagamaan dan pendidikan yang cepat, gratis, dan akuntabel',
   lead: 'Akses informasi layanan, struktur pengelola, serta dokumentasi kegiatan dari seluruh seksi dan Subbag Tata Usaha Kantor Kementerian Agama Kabupaten Wonosobo — seluruh layanan bebas biaya.',
-  banner: '/hero_banner.jpg',
+  banner: '/hero_banner.webp',
   btnText: 'Profil & Maklumat'
 };
 
