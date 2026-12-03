@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react'
 import { X, ShieldCheck, ZoomIn, ChevronLeft, ChevronRight, ArrowLeft, Images } from 'lucide-react'
 
+function formatDateId(dateStr) {
+  if (!dateStr) return ''
+  const d = new Date(`${dateStr}T00:00:00`)
+  if (Number.isNaN(d.getTime())) return dateStr
+  return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
 function normalizeAlbums(items) {
   return (items || [])
     .map((item, idx) => {
@@ -14,6 +21,7 @@ function normalizeAlbums(items) {
       return {
         id: item.id || `album-${idx}`,
         title: item.title || `Kegiatan PMP ZI ${idx + 1}`,
+        date: item.date || '',
         thumbnail: thumb,
         photos
       }
@@ -149,7 +157,12 @@ export function PmpZiModal({ items = [], onClose }) {
                       </span>
                     </div>
                     <div style={{ padding: '0.65rem 0.8rem', fontSize: '0.9rem', fontWeight: 600 }}>
-                      {album.title}
+                      <div>{album.title}</div>
+                      {album.date && (
+                        <div style={{ fontSize: '0.78rem', fontWeight: 400, opacity: 0.72, marginTop: '0.2rem' }}>
+                          {formatDateId(album.date)}
+                        </div>
+                      )}
                     </div>
                   </button>
                 ))}

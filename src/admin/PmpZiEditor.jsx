@@ -5,7 +5,7 @@ export function PmpZiEditor({ items = [], onChange }) {
   const addItem = () => {
     const next = [
       ...items,
-      { id: `pmpzi-${Date.now()}`, title: '', thumbnail: '', photos: [] }
+      { id: `pmpzi-${Date.now()}`, title: '', date: '', thumbnail: '', photos: [] }
     ]
     onChange(next)
   }
@@ -116,6 +116,16 @@ export function PmpZiEditor({ items = [], onChange }) {
                       value={item.title || ''}
                       placeholder="Contoh: Sosialisasi Pelayanan Publik"
                       onChange={(e) => updateItem(idx, { title: e.target.value })}
+                    />
+                  </label>
+
+                  <label className="admin-field">
+                    <span className="admin-field-label">Tanggal Kegiatan (Opsional)</span>
+                    <input
+                      type="date"
+                      className="admin-input"
+                      value={item.date || ''}
+                      onChange={(e) => updateItem(idx, { date: e.target.value })}
                     />
                   </label>
 
