@@ -84,15 +84,82 @@ function normalizeData(parsed) {
       ? { ...item, name: 'Tanya Via WA', btnText: 'Tanya Via WA' }
       : item
   )
+  const SUBBAG_RELIGION_IDS = new Set(['kristen', 'hindu', 'buddha', 'konghucu'])
   const rawUnits = Array.isArray(parsed.units) ? [...parsed.units] : structuredClone(DEFAULT_DATA.units)
+  const rawSeksi = Array.isArray(parsed.seksi) ? [...parsed.seksi] : structuredClone(DEFAULT_DATA.seksi)
+
+  // Migrasi layanan Kristen, Hindu, Buddha, Konghucu dari seksi lama ke Subbag TU
+  for (const item of rawSeksi) {
+    if (item && SUBBAG_RELIGION_IDS.has(item.id) && !rawUnits.some(u => u && u.id === item.id)) {
+      rawUnits.push({
+        ...structuredClone(item),
+        parentId: 'subbag-tu',
+        subtitle: 'Bagian Subbag Tata Usaha Kemenag Wonosobo'
+      })
+    }
+  }
   for (const defUnit of DEFAULT_DATA.units) {
     if (!rawUnits.some(u => u && u.id === defUnit.id)) {
       rawUnits.push(structuredClone(defUnit))
     }
   }
-  const units = syncSubbagTuPhotos(rawUnits)
-  const seksi = (Array.isArray(parsed.seksi) ? [...parsed.seksi] : structuredClone(DEFAULT_DATA.seksi))
-    .filter(s => s && s.id !== 'hindu')
+  const ptspUnit = rawUnits.find(u => u && u.id === 'ptsp') || DEFAULT_DATA.units.find(u => u.id === 'ptsp')
+  const kasubagMember =
+    ptspUnit?.structure?.find(m => /kasubbag|subbagian tata usaha|imron awaludin/i.test((m?.role || '') + ' ' + (m?.name || ''))) ||
+    DEFAULT_DATA.units.find(u => u.id === 'ptsp')?.structure?.find(m => /kasubbag/i.test(m?.role || ''))
+
+  const unitsWithKasubag = rawUnits.map(unit => {
+    if (!unit || !SUBBAG_RELIGION_IDS.has(unit.id) || !kasubagMember) return unit
+    const list = Array.isArray(unit.structure) ? unit.structure : []
+    const hasKasubag = list.some(m =>
+      /kasubbag|subbagian tata usaha/i.test(m?.role || '') ||
+      (kasubagMember.name && m?.name === kasubagMember.name)
+    )
+    if (hasKasubag) return unit
+    return {
+      ...unit,
+      structure: [structuredClone(kasubagMember), ...list]
+    }
+  })
+  const units = syncSubbagTuPhotos(unitsWithKasubag)
+
+  // Migrasi Penmad -> Penma dan keluarkan layanan agama yang sudah masuk Subbag TU
+  const seenSeksi = new Set()
+  const seksi = []
+  for (const item of rawSeksi) {
+    if (!item || SUBBAG_RELIGION_IDS.has(item.id)) continue
+    let nextItem = item
+    if (item.id === 'penmad') {
+      nextItem = {
+        ...item,
+        id: 'penma',
+        title: typeof item.title === 'string' ? item.title.replace(/Penmad/gi, 'Penma') : 'Penma',
+        contact: item.contact
+          ? {
+              ...item.contact,
+              officer: typeof item.contact.officer === 'string'
+                ? item.contact.officer.replace(/Penmad/gi, 'Penma')
+                : item.contact.officer
+            }
+          : item.contact,
+        services: Array.isArray(item.services)
+          ? item.services.map(svc => svc ? ({
+              ...svc,
+              id: svc.id === 'penmad-1' ? 'penma-1' : svc.id,
+              prosedur: typeof svc.prosedur === 'string' ? svc.prosedur.replace(/Penmad/gi, 'Penma') : svc.prosedur,
+              pdfCode: typeof svc.pdfCode === 'string' ? svc.pdfCode.replace(/PENMAD/g, 'PENMA') : svc.pdfCode
+            }) : svc)
+          : item.services
+      }
+    } else if (item.id === 'subbag-tu' && /6 Bagian/i.test(item.subtitle || item.badge || '')) {
+      const defTu = DEFAULT_DATA.seksi.find(d => d.id === 'subbag-tu')
+      nextItem = { ...item, subtitle: defTu.subtitle, badge: defTu.badge }
+    }
+    if (!seenSeksi.has(nextItem.id)) {
+      seenSeksi.add(nextItem.id)
+      seksi.push(nextItem)
+    }
+  }
   for (const defSeksi of DEFAULT_DATA.seksi) {
     if (!seksi.some(s => s && s.id === defSeksi.id)) {
       seksi.push(structuredClone(defSeksi))

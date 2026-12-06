@@ -205,10 +205,11 @@ export function UnitPage({ unitId, subId, units = [], seksi = [], onOpenLightbox
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [unitId, subUnitId])
 
-  const isTu = unitId === 'subbag-tu' || units.some(u => u.id === unitId)
+  const resolvedUnitId = unitId === 'penmad' ? 'penma' : unitId
+  const isTu = resolvedUnitId === 'subbag-tu' || units.some(u => u.id === resolvedUnitId)
   const unit = isTu
-    ? (unitId !== 'subbag-tu' ? findUnit(units, unitId) : findUnit(units, subUnitId))
-    : findUnit(seksi, unitId)
+    ? (resolvedUnitId !== 'subbag-tu' ? findUnit(units, resolvedUnitId) : findUnit(units, subUnitId))
+    : findUnit(seksi, resolvedUnitId)
 
   if (!unit) {
     return (

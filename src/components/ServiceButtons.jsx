@@ -1,7 +1,7 @@
 import {
   Building2, BookHeart, GraduationCap,
   Coins, BookOpenCheck, Landmark,
-  Cross, Church, Sparkles, ShieldCheck, ChevronRight
+  Church, Sparkles, ShieldCheck, ChevronRight
 } from 'lucide-react'
 
 export function ServiceButtons({ onOpenUnit }) {
@@ -9,7 +9,7 @@ export function ServiceButtons({ onOpenUnit }) {
     {
       id: 'subbag-tu',
       title: 'PTSP & Subbag TU',
-      desc: 'Pelayanan Terpadu Satu Pintu (PTSP), perencanaan, layanan PTSP, keuangan, ortala, serta humas',
+      desc: 'Pelayanan Terpadu Satu Pintu (PTSP), perencanaan, keuangan, ortala, humas, serta layanan Kristen, Hindu, Buddha & Konghucu',
       icon: Building2,
       badge: 'Induk Layanan',
       badgeColor: 'badge--gold'
@@ -23,11 +23,11 @@ export function ServiceButtons({ onOpenUnit }) {
       badgeColor: 'badge--emerald'
     },
     {
-      id: 'penmad',
+      id: 'penma',
       title: 'Pendidikan Madrasah',
       desc: 'Pengelolaan kelembagaan, kurikulum, pendidik & siswa RA, MI, MTs, hingga MA',
       icon: GraduationCap,
-      badge: 'Penmad',
+      badge: 'Penma',
       badgeColor: 'badge--blue'
     },
     {
@@ -55,28 +55,12 @@ export function ServiceButtons({ onOpenUnit }) {
       badgeColor: 'badge--teal'
     },
     {
-      id: 'kristen',
-      title: 'Layanan Kristen',
-      desc: 'Bimbingan masyarakat, urusan keagamaan, dan pendidikan agama Kristen',
-      icon: Cross,
-      badge: 'Kristen',
-      badgeColor: 'badge--rose'
-    },
-    {
       id: 'katolik',
       title: 'Layanan Katolik',
       desc: 'Pelayanan bimbingan masyarakat dan pendidikan agama Katolik',
       icon: Church,
       badge: 'Katolik',
       badgeColor: 'badge--blue'
-    },
-    {
-      id: 'buddha',
-      title: 'Layanan Buddha',
-      desc: 'Pelayanan keagamaan dan pembinaan umat Buddha di Kabupaten Wonosobo',
-      icon: Sparkles,
-      badge: 'Buddha',
-      badgeColor: 'badge--gold'
     },
     {
       id: 'keamanan',

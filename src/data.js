@@ -3,7 +3,7 @@
  * Struktur Organisasi, Layanan (PDF), Foto Kegiatan (Instagram), dan Video (YouTube & IG)
  */
 
-// 6 BAGIAN LAYANAN DI DALAM SUBBAG TU
+// 10 BAGIAN LAYANAN DI DALAM SUBBAG TU
 export const SUBBAG_TU_UNITS = [
   {
     id: 'ptsp',
@@ -651,18 +651,346 @@ export const SUBBAG_TU_UNITS = [
         embedUrl: ''
       }
     ]
+  },
+
+  // 7. LAYANAN KRISTEN (Bagian Subbag TU)
+  {
+    id: 'kristen',
+    parentId: 'subbag-tu',
+    title: 'Layanan Kristen',
+    fullTitle: 'Layanan Kristen',
+    subtitle: 'Bagian Subbag Tata Usaha Kemenag Wonosobo',
+    badge: 'Gereja & Umat Kristen',
+    icon: 'cross',
+    color: 'blue',
+    contact: {
+      officer: 'Petugas Penyelenggara Kristen',
+      role: 'Pelayanan Umat, Gereja Kristen & Guru Agama Kristen',
+      phone: '+62 813-2891-2311',
+      rawPhone: '6281328912311',
+      hours: 'Senin - Jumat (08.00 - 15.30 WIB)'
+    },
+    structure: [
+      {
+        name: 'H. Imron Awaludin, S.Ag., M.S.I.',
+        role: 'Kepala Subbagian Tata Usaha (Kasubbag TU)',
+        pangkat: 'Pembina (IV/a)',
+        photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+        badge: 'Pembina / Penanggung Jawab'
+      },
+      {
+        name: 'Samuel Hendra Pratama, S.Th., M.Pd.K',
+        role: 'Penyelenggara Kristen Kemenag Wonosobo',
+        pangkat: 'Penata Tk. I (III/d)',
+        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+        badge: 'Penyelenggara'
+      },
+      {
+        name: 'Deborah Natalia, S.Pd.K',
+        role: 'Penyuluh Agama Kristen Ahli Pertama',
+        pangkat: 'Penata (III/c)',
+        photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
+        badge: 'Penyuluh Agama'
+      }
+    ],
+    services: [
+      {
+        id: 'kristen-1',
+        title: 'Rekomendasi Bantuan Rumah Ibadah & Gereja Kristen',
+        desc: 'Penerbitan surat rekomendasi permohonan bantuan sarana prasarana peribadatan Gereja Kristen ke pemerintah daerah atau Kanwil.',
+        syarat: [
+          'Surat Permohonan resmi dari Pengurus Gereja / Majelis Jemaat',
+          'Proposal teknis perbaikan bangunan atau pengadaan sarpras',
+          'Surat Keterangan Tanda Daftar Gereja yang masih berlaku'
+        ],
+        prosedur: 'Pengajuan berkas -> Verifikasi administrasi Penyelenggara Kristen -> Penerbitan Surat Rekomendasi Resmi.',
+        waktu: '2 Hari Kerja',
+        biaya: 'Gratis (Rp 0,-)',
+        pdfName: 'SOP-Rekomendasi-Gereja-Kristen.pdf',
+        pdfCode: 'SOP/KRISTEN/01/2026'
+      },
+      {
+        id: 'kristen-2',
+        title: 'Pendaftaran Tanda Daftar Lembaga Keagamaan & Gereja Kristen',
+        desc: 'Layanan penerbitan Surat Keterangan Terdaftar (SKT) resmi bagi gereja, sinode, dan yayasan keagamaan Kristen di Wonosobo.',
+        syarat: [
+          'Akta Notaris Yayasan / Sinode Pengesahan Kemenkumham',
+          'Daftar Pengurus Majelis Jemaat dan surat keterangan domisili',
+          'Foto bangunan tempat ibadah gereja'
+        ],
+        prosedur: 'Verifikasi berkas -> Visitasi lapangan -> Penerbitan SK Tanda Daftar.',
+        waktu: '3 Hari Kerja',
+        biaya: 'Gratis (Rp 0,-)',
+        pdfName: 'SOP-Tanda-Daftar-Gereja-Kristen.pdf',
+        pdfCode: 'SOP/KRISTEN/02/2026'
+      }
+    ],
+    photos: [
+      {
+        title: 'Pembinaan Moderasi Beragama dan Dialog Kerukunan Umat Kristen Se-Kabupaten Wonosobo',
+        date: '28 September 2026',
+        image: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=80',
+        caption: 'Mempererat tali kasih persaudaraan dan partisipasi aktif umat Kristen dalam pembangunan daerah Wonosobo.',
+        igUrl: 'https://www.instagram.com/kemenag_wonosobo?utm_source=ig_web_button_share_sheet&vrfl=ZDNlZDc0MzIxNw=='
+      }
+    ],
+    videos: [
+      {
+        title: 'Harmoni Kerukunan: Potret Kebersamaan Umat Kristiani di Kabupaten Wonosobo',
+        date: '25 September 2026',
+        duration: '04:30',
+        thumbnail: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=80',
+        platform: 'YouTube',
+        videoUrl: 'https://www.youtube.com/channel/UCmhZJ0jgT-WXxRdbBz1gCkA',
+        embedUrl: ''
+      }
+    ]
+  },
+
+  // 8. LAYANAN HINDU (Bagian Subbag TU)
+  {
+    id: 'hindu',
+    parentId: 'subbag-tu',
+    title: 'Layanan Hindu',
+    fullTitle: 'Layanan Hindu',
+    subtitle: 'Bagian Subbag Tata Usaha Kemenag Wonosobo',
+    badge: 'Pura & Umat Hindu',
+    icon: 'compass',
+    color: 'amber',
+    description: 'Pelayanan bimbingan masyarakat, rumah ibadah Pura/Pasraman, serta urusan keagamaan Hindu di Kabupaten Wonosobo yang dikoordinasikan di bawah Subbag Tata Usaha.',
+    contact: {
+      officer: 'Petugas Layanan Hindu Subbag TU',
+      role: 'Pelayanan Umat Hindu, Pura & Lembaga Keagamaan Hindu',
+      phone: '+62 823-2680-5111',
+      rawPhone: '6282326805111',
+      hours: 'Senin - Jumat (07.30 - 16.00 WIB)'
+    },
+    structure: [
+      {
+        name: 'H. Imron Awaludin, S.Ag., M.S.I.',
+        role: 'Kepala Subbagian Tata Usaha (Kasubbag TU)',
+        pangkat: 'Pembina (IV/a)',
+        photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+        badge: 'Pembina / Penanggung Jawab'
+      },
+      {
+        name: 'Petugas Layanan Hindu',
+        role: 'Pengelola Layanan Keagamaan & Bimbingan Umat Hindu',
+        pangkat: '-',
+        photo: '/logo_kemenag.png',
+        badge: 'Pelaksana Layanan'
+      }
+    ],
+    services: [
+      {
+        id: 'hindu-1',
+        title: 'Rekomendasi Bantuan Rumah Ibadah Pura & Pasraman',
+        desc: 'Penerbitan surat rekomendasi permohonan bantuan sarana prasarana peribadatan Pura dan Pasraman bagi umat Hindu di Kabupaten Wonosobo.',
+        syarat: [
+          'Surat Permohonan resmi dari Pengurus Pura / PHDI setempat',
+          'Proposal teknis rehabilitasi atau pengadaan sarana prasarana',
+          'Surat Keterangan Tanda Daftar Pura / Lembaga Keagamaan Hindu'
+        ],
+        prosedur: 'Pengajuan berkas melalui Subbag TU / PTSP -> Verifikasi administrasi -> Penerbitan Surat Rekomendasi Resmi.',
+        waktu: '2 - 3 Hari Kerja',
+        biaya: 'Gratis (Rp 0,-)',
+        pdfName: 'SOP-Rekomendasi-Pura-Hindu.pdf',
+        pdfCode: 'SOP/TU-HINDU/01/2026'
+      },
+      {
+        id: 'hindu-2',
+        title: 'Pendaftaran Tanda Daftar Rumah Ibadah & Lembaga Hindu',
+        desc: 'Layanan pendaftaran dan penerbitan tanda daftar resmi bagi Pura, Pasraman, dan lembaga keagamaan Hindu di Kabupaten Wonosobo.',
+        syarat: [
+          'Surat Permohonan dari Pengurus Pura / Lembaga Keagamaan Hindu',
+          'Susunan pengurus dan surat keterangan domisili',
+          'Dokumentasi foto bangunan tempat ibadah'
+        ],
+        prosedur: 'Pemeriksaan berkas administrasi -> Verifikasi lapangan -> Penerbitan Tanda Daftar.',
+        waktu: '3 Hari Kerja',
+        biaya: 'Gratis (Rp 0,-)',
+        pdfName: 'SOP-Tanda-Daftar-Pura-Hindu.pdf',
+        pdfCode: 'SOP/TU-HINDU/02/2026'
+      }
+    ],
+    photos: [],
+    videos: []
+  },
+
+  // 9. LAYANAN BUDDHA (Bagian Subbag TU)
+  {
+    id: 'buddha',
+    parentId: 'subbag-tu',
+    title: 'Layanan Buddha',
+    fullTitle: 'Layanan Buddha',
+    subtitle: 'Bagian Subbag Tata Usaha Kemenag Wonosobo',
+    badge: 'Vihara & Umat Buddha',
+    icon: 'book-open-check',
+    color: 'amber',
+    contact: {
+      officer: 'Petugas Penyelenggara Buddha',
+      role: 'Pelayanan Umat Buddha, Vihara & Bimbingan Dharma',
+      phone: '+62 813-2810-7744',
+      rawPhone: '6281328107744',
+      hours: 'Senin - Jumat (08.00 - 15.30 WIB)'
+    },
+    structure: [
+      {
+        name: 'H. Imron Awaludin, S.Ag., M.S.I.',
+        role: 'Kepala Subbagian Tata Usaha (Kasubbag TU)',
+        pangkat: 'Pembina (IV/a)',
+        photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+        badge: 'Pembina / Penanggung Jawab'
+      },
+      {
+        name: 'Pandita Budi Santoso, S.Ag., M.Pd.B',
+        role: 'Penyelenggara Buddha Kemenag Wonosobo',
+        pangkat: 'Penata Tk. I (III/d)',
+        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+        badge: 'Penyelenggara'
+      },
+      {
+        name: 'Ratna Sari Dewi, S.Pd.B',
+        role: 'Penyuluh Agama Buddha Ahli Muda',
+        pangkat: 'Penata (III/c)',
+        photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
+        badge: 'Penyuluh Agama'
+      }
+    ],
+    services: [
+      {
+        id: 'buddha-1',
+        title: 'Rekomendasi Bantuan Rumah Ibadah Vihara & Cetiya',
+        desc: 'Penerbitan surat rekomendasi permohonan bantuan rehabilitasi dan sarana ibadah Vihara bagi umat Buddha di Wonosobo.',
+        syarat: [
+          'Surat Permohonan Pengurus Vihara / Magabudhi / Walubi',
+          'Proposal teknis perbaikan bangunan vihara',
+          'Tanda Daftar Vihara resmi Kemenag RI'
+        ],
+        prosedur: 'Pengajuan proposal -> Verifikasi berkas & lokasi vihara -> Penerbitan Surat Rekomendasi Resmi.',
+        waktu: '2 Hari Kerja',
+        biaya: 'Gratis (Rp 0,-)',
+        pdfName: 'SOP-Rekomendasi-Vihara-Buddha.pdf',
+        pdfCode: 'SOP/BUDDHA/01/2026'
+      },
+      {
+        id: 'buddha-2',
+        title: 'Pendaftaran Tanda Daftar Vihara Resmi Kemenag',
+        desc: 'Layanan penerbitan nomor registrasi tanda daftar resmi bagi tempat ibadah Vihara dan Cetiya di Kabupaten Wonosobo.',
+        syarat: [
+          'Surat Permohonan Takmir / Dayaka Sabha Vihara',
+          'Susunan Pengurus Vihara yang disahkan',
+          'Bukti kepemilikan / status tanah vihara'
+        ],
+        prosedur: 'Pemeriksaan berkas administrasi -> Validasi lapangan -> Penerbitan Piagam Tanda Daftar Vihara.',
+        waktu: '3 Hari Kerja',
+        biaya: 'Gratis (Rp 0,-)',
+        pdfName: 'SOP-Tanda-Daftar-Vihara.pdf',
+        pdfCode: 'SOP/BUDDHA/02/2026'
+      }
+    ],
+    photos: [
+      {
+        title: 'Perayaan Hari Raya Trisuci Waisak dan Pembinaan Kerukunan Umat Buddha di Wonosobo',
+        date: '20 September 2026',
+        image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=700&q=80',
+        caption: 'Menjaga kedamaian batin, welas asih, dan harmoni keberagaman di bumi pegunungan Dieng Wonosobo.',
+        igUrl: 'https://www.instagram.com/kemenag_wonosobo?utm_source=ig_web_button_share_sheet&vrfl=ZDNlZDc0MzIxNw=='
+      }
+    ],
+    videos: [
+      {
+        title: 'Harmoni & Welas Asih: Dokumentasi Pembinaan Umat Buddha di Kabupaten Wonosobo',
+        date: '18 September 2026',
+        duration: '04:10',
+        thumbnail: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=700&q=80',
+        platform: 'YouTube',
+        videoUrl: 'https://www.youtube.com/channel/UCmhZJ0jgT-WXxRdbBz1gCkA',
+        embedUrl: ''
+      }
+    ]
+  },
+
+  // 10. LAYANAN KONGHUCU (Bagian Subbag TU)
+  {
+    id: 'konghucu',
+    parentId: 'subbag-tu',
+    title: 'Layanan Konghucu',
+    fullTitle: 'Layanan Konghucu',
+    subtitle: 'Bagian Subbag Tata Usaha Kemenag Wonosobo',
+    badge: 'Klenteng & Umat Konghucu',
+    icon: 'book-heart',
+    color: 'rose',
+    description: 'Pelayanan bimbingan masyarakat, rumah ibadah Klenteng/Lithang, serta urusan keagamaan Konghucu di Kabupaten Wonosobo yang dikoordinasikan di bawah Subbag Tata Usaha.',
+    contact: {
+      officer: 'Petugas Layanan Konghucu Subbag TU',
+      role: 'Pelayanan Umat Konghucu, Klenteng/Lithang & Lembaga Keagamaan',
+      phone: '+62 823-2680-5111',
+      rawPhone: '6282326805111',
+      hours: 'Senin - Jumat (07.30 - 16.00 WIB)'
+    },
+    structure: [
+      {
+        name: 'H. Imron Awaludin, S.Ag., M.S.I.',
+        role: 'Kepala Subbagian Tata Usaha (Kasubbag TU)',
+        pangkat: 'Pembina (IV/a)',
+        photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+        badge: 'Pembina / Penanggung Jawab'
+      },
+      {
+        name: 'Petugas Layanan Konghucu',
+        role: 'Pengelola Layanan Keagamaan & Bimbingan Umat Konghucu',
+        pangkat: '-',
+        photo: '/logo_kemenag.png',
+        badge: 'Pelaksana Layanan'
+      }
+    ],
+    services: [
+      {
+        id: 'konghucu-1',
+        title: 'Rekomendasi Bantuan Rumah Ibadah Klenteng & Lithang',
+        desc: 'Penerbitan surat rekomendasi permohonan bantuan sarana prasarana peribadatan Klenteng/Lithang bagi umat Konghucu di Kabupaten Wonosobo.',
+        syarat: [
+          'Surat Permohonan resmi dari Pengurus Klenteng / Majelis Agama Konghucu',
+          'Proposal teknis rehabilitasi atau pengadaan sarana prasarana',
+          'Surat Keterangan Tanda Daftar Rumah Ibadah / Lembaga Konghucu'
+        ],
+        prosedur: 'Pengajuan berkas melalui Subbag TU / PTSP -> Verifikasi administrasi -> Penerbitan Surat Rekomendasi Resmi.',
+        waktu: '2 - 3 Hari Kerja',
+        biaya: 'Gratis (Rp 0,-)',
+        pdfName: 'SOP-Rekomendasi-Klenteng-Konghucu.pdf',
+        pdfCode: 'SOP/TU-KONGHUCU/01/2026'
+      },
+      {
+        id: 'konghucu-2',
+        title: 'Pendaftaran Tanda Daftar Lembaga & Tempat Ibadah Konghucu',
+        desc: 'Layanan pendaftaran dan penerbitan tanda daftar resmi bagi Klenteng, Lithang, dan lembaga keagamaan Konghucu di Kabupaten Wonosobo.',
+        syarat: [
+          'Surat Permohonan dari Pengurus Klenteng / Yayasan Keagamaan Konghucu',
+          'Susunan pengurus dan surat keterangan domisili',
+          'Dokumentasi foto bangunan tempat ibadah'
+        ],
+        prosedur: 'Pemeriksaan berkas administrasi -> Verifikasi lapangan -> Penerbitan Tanda Daftar.',
+        waktu: '3 Hari Kerja',
+        biaya: 'Gratis (Rp 0,-)',
+        pdfName: 'SOP-Tanda-Daftar-Konghucu.pdf',
+        pdfCode: 'SOP/TU-KONGHUCU/02/2026'
+      }
+    ],
+    photos: [],
+    videos: []
   }
 ];
 
 // DAFTAR UNIT & SEKSI DI HALAMAN UTAMA
 export const SEKSI_DATA = [
-  // 1. SUBBAG TATA USAHA (Memiliki 6 Tombol Bagian di dalamnya)
+  // 1. SUBBAG TATA USAHA (Memiliki 10 Tombol Bagian di dalamnya)
   {
     id: 'subbag-tu',
     title: 'Subbag TU',
     fullTitle: 'Subbagian Tata Usaha',
-    subtitle: 'Membawahi 6 Bagian: PTSP, Perencanaan, Layanan PTSP, Keuangan, Ortala, & Humas',
-    badge: '6 Bagian Utama',
+    subtitle: 'Membawahi 10 Bagian: PTSP, Perencanaan, Layanan PTSP, Keuangan, Humas, Ortala, serta Layanan Kristen, Hindu, Buddha & Konghucu',
+    badge: '10 Bagian Utama',
     icon: 'building-2',
     color: 'emerald',
     isParentSubbag: true
@@ -761,17 +1089,17 @@ export const SEKSI_DATA = [
     ]
   },
 
-  // 3. SEKSI PENDIDIKAN MADRASAH (PENMAD)
+  // 3. SEKSI PENDIDIKAN MADRASAH (PENMA)
   {
-    id: 'penmad',
-    title: 'Penmad',
+    id: 'penma',
+    title: 'Penma',
     fullTitle: 'Seksi Pendidikan Madrasah',
     subtitle: 'Pembinaan RA, MI, MTs & MA Kabupaten Wonosobo',
     badge: 'Madrasah Maju Bermutu',
     icon: 'graduation-cap',
     color: 'emerald',
     contact: {
-      officer: 'Petugas Front Office Seksi Penmad',
+      officer: 'Petugas Front Office Seksi Penma',
       role: 'Pelayanan Kelembagaan Madrasah, Kurikulum & Bantuan Siswa',
       phone: '+62 813-9249-9281',
       rawPhone: '6281392499281',
@@ -795,7 +1123,7 @@ export const SEKSI_DATA = [
     ],
     services: [
       {
-        id: 'penmad-1',
+        id: 'penma-1',
         title: 'Izin Operasional Madrasah Baru (IJOP RA/MI/MTs/MA)',
         desc: 'Verifikasi perizinan pendirian satuan pendidikan madrasah swasta baru di seluruh kecamatan Kabupaten Wonosobo.',
         syarat: [
@@ -803,11 +1131,11 @@ export const SEKSI_DATA = [
           'Proposal Studi Kelayakan dan Kurikulum Madrasah',
           'Bukti kepemilikan tanah dan bangunan yayasan yang sah'
         ],
-        prosedur: 'Pengajuan berkas online di vervalijop.kemenag.go.id -> Visitasi lapangan oleh Tim Penmad -> Penerbitan SK IJOP.',
+        prosedur: 'Pengajuan berkas online di vervalijop.kemenag.go.id -> Visitasi lapangan oleh Tim Penma -> Penerbitan SK IJOP.',
         waktu: '14 Hari Kerja',
         biaya: 'Gratis (Rp 0,-)',
         pdfName: 'SOP-Izin-Operasional-Madrasah-IJOP.pdf',
-        pdfCode: 'SOP/PENMAD/01/2026'
+        pdfCode: 'SOP/PENMA/01/2026'
       }
     ],
     photos: [
@@ -1094,93 +1422,7 @@ export const SEKSI_DATA = [
     ]
   },
 
-  // 7. LAYANAN KRISTEN
-  {
-    id: 'kristen',
-    title: 'Layanan Kristen',
-    fullTitle: 'Layanan Kristen',
-    subtitle: 'Bimbingan Masyarakat & Pendidikan Agama Kristen',
-    badge: 'Gereja & Umat Kristen',
-    icon: 'cross',
-    color: 'blue',
-    contact: {
-      officer: 'Petugas Penyelenggara Kristen',
-      role: 'Pelayanan Umat, Gereja Kristen & Guru Agama Kristen',
-      phone: '+62 813-2891-2311',
-      rawPhone: '6281328912311',
-      hours: 'Senin - Jumat (08.00 - 15.30 WIB)'
-    },
-    structure: [
-      {
-        name: 'Samuel Hendra Pratama, S.Th., M.Pd.K',
-        role: 'Penyelenggara Kristen Kemenag Wonosobo',
-        pangkat: 'Penata Tk. I (III/d)',
-        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-        badge: 'Penyelenggara'
-      },
-      {
-        name: 'Deborah Natalia, S.Pd.K',
-        role: 'Penyuluh Agama Kristen Ahli Pertama',
-        pangkat: 'Penata (III/c)',
-        photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
-        badge: 'Penyuluh Agama'
-      }
-    ],
-    services: [
-      {
-        id: 'kristen-1',
-        title: 'Rekomendasi Bantuan Rumah Ibadah & Gereja Kristen',
-        desc: 'Penerbitan surat rekomendasi permohonan bantuan sarana prasarana peribadatan Gereja Kristen ke pemerintah daerah atau Kanwil.',
-        syarat: [
-          'Surat Permohonan resmi dari Pengurus Gereja / Majelis Jemaat',
-          'Proposal teknis perbaikan bangunan atau pengadaan sarpras',
-          'Surat Keterangan Tanda Daftar Gereja yang masih berlaku'
-        ],
-        prosedur: 'Pengajuan berkas -> Verifikasi administrasi Penyelenggara Kristen -> Penerbitan Surat Rekomendasi Resmi.',
-        waktu: '2 Hari Kerja',
-        biaya: 'Gratis (Rp 0,-)',
-        pdfName: 'SOP-Rekomendasi-Gereja-Kristen.pdf',
-        pdfCode: 'SOP/KRISTEN/01/2026'
-      },
-      {
-        id: 'kristen-2',
-        title: 'Pendaftaran Tanda Daftar Lembaga Keagamaan & Gereja Kristen',
-        desc: 'Layanan penerbitan Surat Keterangan Terdaftar (SKT) resmi bagi gereja, sinode, dan yayasan keagamaan Kristen di Wonosobo.',
-        syarat: [
-          'Akta Notaris Yayasan / Sinode Pengesahan Kemenkumham',
-          'Daftar Pengurus Majelis Jemaat dan surat keterangan domisili',
-          'Foto bangunan tempat ibadah gereja'
-        ],
-        prosedur: 'Verifikasi berkas -> Visitasi lapangan -> Penerbitan SK Tanda Daftar.',
-        waktu: '3 Hari Kerja',
-        biaya: 'Gratis (Rp 0,-)',
-        pdfName: 'SOP-Tanda-Daftar-Gereja-Kristen.pdf',
-        pdfCode: 'SOP/KRISTEN/02/2026'
-      }
-    ],
-    photos: [
-      {
-        title: 'Pembinaan Moderasi Beragama dan Dialog Kerukunan Umat Kristen Se-Kabupaten Wonosobo',
-        date: '28 September 2026',
-        image: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=80',
-        caption: 'Mempererat tali kasih persaudaraan dan partisipasi aktif umat Kristen dalam pembangunan daerah Wonosobo.',
-        igUrl: 'https://www.instagram.com/kemenag_wonosobo?utm_source=ig_web_button_share_sheet&vrfl=ZDNlZDc0MzIxNw=='
-      }
-    ],
-    videos: [
-      {
-        title: 'Harmoni Kerukunan: Potret Kebersamaan Umat Kristiani di Kabupaten Wonosobo',
-        date: '25 September 2026',
-        duration: '04:30',
-        thumbnail: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=80',
-        platform: 'YouTube',
-        videoUrl: 'https://www.youtube.com/channel/UCmhZJ0jgT-WXxRdbBz1gCkA',
-        embedUrl: ''
-      }
-    ]
-  },
-
-  // 8. LAYANAN KATOLIK
+  // 7. LAYANAN KATOLIK
   {
     id: 'katolik',
     title: 'Layanan Katolik',
@@ -1251,93 +1493,7 @@ export const SEKSI_DATA = [
     ]
   },
 
-  // 9. LAYANAN BUDDHA
-  {
-    id: 'buddha',
-    title: 'Layanan Buddha',
-    fullTitle: 'Layanan Buddha',
-    subtitle: 'Bimbingan Masyarakat & Pembinaan Vihara Buddha',
-    badge: 'Vihara & Umat Buddha',
-    icon: 'book-open-check',
-    color: 'amber',
-    contact: {
-      officer: 'Petugas Penyelenggara Buddha',
-      role: 'Pelayanan Umat Buddha, Vihara & Bimbingan Dharma',
-      phone: '+62 813-2810-7744',
-      rawPhone: '6281328107744',
-      hours: 'Senin - Jumat (08.00 - 15.30 WIB)'
-    },
-    structure: [
-      {
-        name: 'Pandita Budi Santoso, S.Ag., M.Pd.B',
-        role: 'Penyelenggara Buddha Kemenag Wonosobo',
-        pangkat: 'Penata Tk. I (III/d)',
-        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-        badge: 'Penyelenggara'
-      },
-      {
-        name: 'Ratna Sari Dewi, S.Pd.B',
-        role: 'Penyuluh Agama Buddha Ahli Muda',
-        pangkat: 'Penata (III/c)',
-        photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
-        badge: 'Penyuluh Agama'
-      }
-    ],
-    services: [
-      {
-        id: 'buddha-1',
-        title: 'Rekomendasi Bantuan Rumah Ibadah Vihara & Cetiya',
-        desc: 'Penerbitan surat rekomendasi permohonan bantuan rehabilitasi dan sarana ibadah Vihara bagi umat Buddha di Wonosobo.',
-        syarat: [
-          'Surat Permohonan Pengurus Vihara / Magabudhi / Walubi',
-          'Proposal teknis perbaikan bangunan vihara',
-          'Tanda Daftar Vihara resmi Kemenag RI'
-        ],
-        prosedur: 'Pengajuan proposal -> Verifikasi berkas & lokasi vihara -> Penerbitan Surat Rekomendasi Resmi.',
-        waktu: '2 Hari Kerja',
-        biaya: 'Gratis (Rp 0,-)',
-        pdfName: 'SOP-Rekomendasi-Vihara-Buddha.pdf',
-        pdfCode: 'SOP/BUDDHA/01/2026'
-      },
-      {
-        id: 'buddha-2',
-        title: 'Pendaftaran Tanda Daftar Vihara Resmi Kemenag',
-        desc: 'Layanan penerbitan nomor registrasi tanda daftar resmi bagi tempat ibadah Vihara dan Cetiya di Kabupaten Wonosobo.',
-        syarat: [
-          'Surat Permohonan Takmir / Dayaka Sabha Vihara',
-          'Susunan Pengurus Vihara yang disahkan',
-          'Bukti kepemilikan / status tanah vihara'
-        ],
-        prosedur: 'Pemeriksaan berkas administrasi -> Validasi lapangan -> Penerbitan Piagam Tanda Daftar Vihara.',
-        waktu: '3 Hari Kerja',
-        biaya: 'Gratis (Rp 0,-)',
-        pdfName: 'SOP-Tanda-Daftar-Vihara.pdf',
-        pdfCode: 'SOP/BUDDHA/02/2026'
-      }
-    ],
-    photos: [
-      {
-        title: 'Perayaan Hari Raya Trisuci Waisak dan Pembinaan Kerukunan Umat Buddha di Wonosobo',
-        date: '20 September 2026',
-        image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=700&q=80',
-        caption: 'Menjaga kedamaian batin, welas asih, dan harmoni keberagaman di bumi pegunungan Dieng Wonosobo.',
-        igUrl: 'https://www.instagram.com/kemenag_wonosobo?utm_source=ig_web_button_share_sheet&vrfl=ZDNlZDc0MzIxNw=='
-      }
-    ],
-    videos: [
-      {
-        title: 'Harmoni & Welas Asih: Dokumentasi Pembinaan Umat Buddha di Kabupaten Wonosobo',
-        date: '18 September 2026',
-        duration: '04:10',
-        thumbnail: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=700&q=80',
-        platform: 'YouTube',
-        videoUrl: 'https://www.youtube.com/channel/UCmhZJ0jgT-WXxRdbBz1gCkA',
-        embedUrl: ''
-      }
-    ]
-  },
-
-  // 10. BAGIAN KEAMANAN (SATUAN PENGAMANAN / SATPAM)
+  // 8. BAGIAN KEAMANAN (SATUAN PENGAMANAN / SATPAM)
   {
     id: 'keamanan',
     title: 'Bagian Keamanan',
