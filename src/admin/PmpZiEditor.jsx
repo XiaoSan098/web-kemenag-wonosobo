@@ -1,6 +1,11 @@
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react'
 import { UploadField } from './AdminApp.jsx'
 
+function normalizePhoto(p) {
+  if (typeof p === 'string') return { url: p, date: '' }
+  return { url: p?.url || '', date: p?.date || '' }
+}
+
 export function PmpZiEditor({ items = [], onChange }) {
   const addItem = () => {
     const next = [
@@ -28,20 +33,20 @@ export function PmpZiEditor({ items = [], onChange }) {
   }
 
   const getPhotos = (item) => {
-    if (Array.isArray(item.photos)) return item.photos
-    if (item.image) return [item.image]
+    if (Array.isArray(item.photos)) return item.photos.map(normalizePhoto)
+    if (item.image) return [normalizePhoto(item.image)]
     return []
   }
 
   const addPhoto = (itemIdx) => {
     const item = items[itemIdx]
-    const photos = [...getPhotos(item), '']
+    const photos = [...getPhotos(item), { url: '', date: '' }]
     updateItem(itemIdx, { photos })
   }
 
-  const updatePhoto = (itemIdx, photoIdx, url) => {
+  const updatePhoto = (itemIdx, photoIdx, patch) => {
     const item = items[itemIdx]
-    const photos = getPhotos(item).map((p, i) => (i === photoIdx ? url : p))
+    const photos = getPhotos(item).map((p, i) => (i === photoIdx ? { ...p, ...patch } : p))
     updateItem(itemIdx, { photos })
   }
 
@@ -152,24 +157,46 @@ export function PmpZiEditor({ items = [], onChange }) {
                     </p>
                   ) : (
                     <div className="admin-grid-2">
-                      {photos.map((photoUrl, pIdx) => (
-                        <div key={pIdx} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-end' }}>
-                          <div style={{ flex: 1 }}>
-                            <UploadField
-                              label={`Foto Acara #${pIdx + 1}`}
-                              value={photoUrl || ''}
-                              onChange={(url) => updatePhoto(idx, pIdx, url)}
-                            />
+                      {photos.map((photo, pIdx) => (
+                        <div
+                          key={pIdx}
+                          style={{
+                            padding: '0.65rem',
+                            borderRadius: '10px',
+                            border: '1px solid var(--border, rgba(148,163,184,0.25))',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '0.5rem'
+                          }}
+                        >
+                          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-end' }}>
+                            <div style={{ flex: 1 }}>
+                              <UploadField
+                                label={`Foto Acara #${pIdx + 1}`}
+                                value={photo.url || ''}
+                                onChange={(url) => updatePhoto(idx, pIdx, { url })}
+                              />
+                            </div>
+                            <button
+                              type="button"
+                              className="btn btn-danger btn-sm"
+                              onClick={() => removePhoto(idx, pIdx)}
+                              title="Hapus foto ini"
+                              style={{ marginBottom: '0.25rem' }}
+                            >
+                              <Trash2 size={14} />
+                            </button>
                           </div>
-                          <button
-                            type="button"
-                            className="btn btn-danger btn-sm"
-                            onClick={() => removePhoto(idx, pIdx)}
-                            title="Hapus foto ini"
-                            style={{ marginBottom: '0.25rem' }}
-                          >
-                            <Trash2 size={14} />
-                          </button>
+
+                          <label className="admin-field" style={{ margin: 0 }}>
+                            <span className="admin-field-label">Tanggal Foto #{pIdx + 1} (Opsional)</span>
+                            <input
+                              type="date"
+                              className="admin-input"
+                              value={photo.date || ''}
+                              onChange={(e) => updatePhoto(idx, pIdx, { date: e.target.value })}
+                            />
+                          </label>
                         </div>
                       ))}
                     </div>

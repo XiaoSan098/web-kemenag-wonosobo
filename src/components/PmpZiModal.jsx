@@ -8,15 +8,22 @@ function formatDateId(dateStr) {
   return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
+function normalizePhotoEntry(p) {
+  if (!p) return null
+  if (typeof p === 'string') return { url: p, date: '' }
+  if (!p.url) return null
+  return { url: p.url, date: p.date || '' }
+}
+
 function normalizeAlbums(items) {
   return (items || [])
     .map((item, idx) => {
       if (!item) return null
       const rawPhotos = Array.isArray(item.photos)
-        ? item.photos.filter(Boolean)
-        : (item.image ? [item.image] : [])
-      const thumb = item.thumbnail || item.image || rawPhotos[0] || ''
-      const photos = rawPhotos.length ? rawPhotos : (thumb ? [thumb] : [])
+        ? item.photos.map(normalizePhotoEntry).filter(Boolean)
+        : (item.image ? [normalizePhotoEntry(item.image)].filter(Boolean) : [])
+      const thumb = item.thumbnail || item.image || rawPhotos[0]?.url || ''
+      const photos = rawPhotos.length ? rawPhotos : (thumb ? [{ url: thumb, date: item.date || '' }] : [])
       if (!thumb && !photos.length) return null
       return {
         id: item.id || `album-${idx}`,
@@ -175,7 +182,7 @@ export function PmpZiModal({ items = [], onClose }) {
                   gap: '0.85rem'
                 }}
               >
-                {selectedAlbum.photos.map((photoUrl, pIdx) => (
+                {selectedAlbum.photos.map((photo, pIdx) => (
                   <button
                     key={pIdx}
                     type="button"
@@ -187,13 +194,14 @@ export function PmpZiModal({ items = [], onClose }) {
                       overflow: 'hidden',
                       background: 'var(--surface-2, rgba(0,0,0,0.03))',
                       cursor: 'pointer',
-                      position: 'relative'
+                      position: 'relative',
+                      textAlign: 'left'
                     }}
                     onClick={() => setActivePhotoIdx(pIdx)}
                   >
                     <div style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden' }}>
                       <img
-                        src={photoUrl}
+                        src={photo.url}
                         alt={`${selectedAlbum.title} ${pIdx + 1}`}
                         loading="lazy"
                         style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
@@ -214,6 +222,11 @@ export function PmpZiModal({ items = [], onClose }) {
                         <ZoomIn size={14} />
                       </span>
                     </div>
+                    {photo.date && (
+                      <div style={{ padding: '0.45rem 0.65rem', fontSize: '0.78rem', opacity: 0.8 }}>
+                        {formatDateId(photo.date)}
+                      </div>
+                    )}
                   </button>
                 ))}
               </div>
@@ -287,7 +300,7 @@ export function PmpZiModal({ items = [], onClose }) {
             )}
 
             <img
-              src={activePhotos[activePhotoIdx]}
+              src={activePhotos[activePhotoIdx].url}
               alt={`${selectedAlbum.title} ${activePhotoIdx + 1}`}
               style={{
                 maxWidth: '88vw',
@@ -320,7 +333,12 @@ export function PmpZiModal({ items = [], onClose }) {
           </div>
 
           <div style={{ color: '#f8fafc', marginTop: '0.75rem', textAlign: 'center', fontSize: '0.95rem' }}>
-            {selectedAlbum.title} ({activePhotoIdx + 1} / {activePhotos.length})
+            <div>{selectedAlbum.title} ({activePhotoIdx + 1} / {activePhotos.length})</div>
+            {(activePhotos[activePhotoIdx].date || selectedAlbum.date) && (
+              <div style={{ fontSize: '0.82rem', opacity: 0.78, marginTop: '0.2rem' }}>
+                {formatDateId(activePhotos[activePhotoIdx].date || selectedAlbum.date)}
+              </div>
+            )}
           </div>
 
           {activePhotos.length > 1 && (
@@ -353,7 +371,7 @@ export function PmpZiModal({ items = [], onClose }) {
                   }}
                 >
                   <img
-                    src={thumb}
+                    src={thumb.url}
                     alt=""
                     style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                   />
